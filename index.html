@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Encryption tools</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">Encryption tools</div>
+      <nav id="menu">
+        <button class="menu-item active" data-target="des">DES</button>
+        <button class="menu-item" data-target="tripledes">3DES</button>
+        <button class="menu-item" data-target="md5">MD5</button>
+      </nav>
+      <div class="sidebar-foot">本地运算 · 纯前端</div>
+    </aside>
+
+    <main class="content">
+      <section class="panel active" id="panel-des">
+        <h1>DES</h1>
+        <div class="field">
+          <label for="des-input">内容 (Hex)</label>
+          <textarea id="des-input" rows="3" placeholder="3131313131313131" spellcheck="false"></textarea>
+        </div>
+        <div class="field">
+          <label for="des-key">密钥 (Hex，8 字节 / 16 个字符)</label>
+          <input id="des-key" type="text" placeholder="3131313131313131" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="actions">
+          <button class="run" data-run="des">运算</button>
+        </div>
+        <div class="field">
+          <label for="des-output">输出 (Hex)</label>
+          <textarea id="des-output" rows="4" readonly></textarea>
+        </div>
+        <p class="error" id="des-error"></p>
+        <p class="hint">ECB 模式 + PKCS#7 填充。输入按字节解释为 hex（如 3131313131313131 = ASCII 的 11111111）。</p>
+      </section>
+
+      <section class="panel" id="panel-tripledes">
+        <h1>3DES</h1>
+        <div class="field">
+          <label for="tdes-input">内容 (Hex)</label>
+          <textarea id="tdes-input" rows="3" placeholder="3131313131313131" spellcheck="false"></textarea>
+        </div>
+        <div class="field">
+          <label for="tdes-key">密钥 (Hex，24 字节 / 48 个字符；也支持 16 字节 / 32 个字符)</label>
+          <input id="tdes-key" type="text" placeholder="313131313131313131313131313131313131313131313131" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="actions">
+          <button class="run" data-run="tripledes">运算</button>
+        </div>
+        <div class="field">
+          <label for="tdes-output">输出 (Hex)</label>
+          <textarea id="tdes-output" rows="4" readonly></textarea>
+        </div>
+        <p class="error" id="tripledes-error"></p>
+        <p class="hint">EDE（K1 加密 → K2 解密 → K3 加密），ECB 模式 + PKCS#7 填充。16 字节密钥按 K1、K2、K1 处理。</p>
+      </section>
+
+      <section class="panel" id="panel-md5">
+        <h1>MD5</h1>
+        <div class="field">
+          <label for="md5-input">内容 (Hex)</label>
+          <textarea id="md5-input" rows="3" placeholder="3131313131313131" spellcheck="false"></textarea>
+        </div>
+        <div class="actions">
+          <button class="run" data-run="md5">运算</button>
+        </div>
+        <div class="field">
+          <label for="md5-output">输出 (MD5，32 位 Hex)</label>
+          <textarea id="md5-output" rows="2" readonly></textarea>
+        </div>
+        <p class="error" id="md5-error"></p>
+        <p class="hint">摘要算法，无密钥。输入按字节解释为 hex，输出为 32 位小写十六进制。</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/des.js"></script>
+  <script src="js/md5.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
